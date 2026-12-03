@@ -1,0 +1,47 @@
+DOCUMIND AI — MILESTONE 10: UNIVERSAL DOCUMENT INTELLIGENCE
+==========================================================
+
+IMPORTANT BEFORE UPDATING YOUR PHONE
+1. Open your currently working DocuMind app.
+2. Settings > Export backup.
+3. Confirm the ZIP appears in Downloads/DocuMind/ before continuing.
+4. Keep your current APK and this project ZIP as rollback options.
+
+BUILD ON WINDOWS
+1. Install Node.js 20+ and Android Studio with Android SDK.
+2. Extract this ZIP into a NEW folder.
+3. Open CMD/PowerShell in the documind-ai folder.
+4. Run:
+     npm install
+     npm run build
+     npx cap sync android
+     npx cap open android
+5. Wait for Gradle sync in Android Studio.
+6. Build > Build Bundle(s) / APK(s) > Build APK(s).
+7. Install app-debug.apk over the existing app. Do not uninstall or clear app data.
+
+WHAT'S NEW
+- Hybrid page-by-page PDF processing: selectable text is preserved; sparse/scanned pages use OCR.
+- Gentle grayscale/contrast enhancement for scanned pages and images.
+- More document types, weighted classification, suggested categories and tags.
+- Structured field extraction for clearly labelled names, contacts, dates, IDs, academic details and invoice values.
+- Assignment-aware Ask AI for name/author questions with page/source evidence.
+- Added PPTX, XLSX, CSV, HTML and RTF text extraction.
+- Existing Android PDF opener, native Downloads backup exporter, system Back navigation and logo-to-Home behaviour are retained.
+
+OFFLINE / PRIVACY NOTES
+- No login, cloud document database or cloud AI API is used for these features.
+- Document processing and retrieval happen locally on the device.
+- Tesseract engine/WASM is bundled. The English OCR language pack is downloaded on first OCR use and cached; a fresh install that has never cached it needs internet for that first setup. Afterward, OCR can work offline.
+- OCR is English-only. Handwriting, poor photos and complex tables may be misread; verify important values against the original.
+- This is local classification and evidence retrieval, not yet a generative on-device LLM.
+
+TEST CHECKLIST
+- Import a selectable-text PDF.
+- Import a scanned PDF and a mixed PDF.
+- Import a clear JPG/PNG scan.
+- Import DOCX, PPTX and XLSX files.
+- Check resume, assignment, marksheet, ID and invoice classification.
+- Ask: "Who submitted the Data Mining assignment?"
+- Verify every extracted field against the original document.
+- Test native PDF opening, backup export/restore, swipe Back, three-button Back, double-Back exit and logo-to-Home.

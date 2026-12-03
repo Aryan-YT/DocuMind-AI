@@ -1,0 +1,67 @@
+DOCUMIND AI — MILESTONE 10: UNIVERSAL DOCUMENT INTELLIGENCE
+===========================================================
+
+This update builds on the working Milestone 9 Android project. It preserves:
+- Capacitor Android project and MainActivity plugin registration.
+- Native PDF ACTION_VIEW / FileProvider opener.
+- Native Downloads backup exporter.
+- Android system Back navigation (viewer/details -> Home -> double-Back exit).
+- Logo-to-Home behaviour.
+- Existing local IndexedDB document library and ZIP backup/restore.
+
+Implemented in this milestone:
+1. Page-aware hybrid PDF extraction:
+   - Correct real newline preservation for selectable-text PDF pages.
+   - Per-page text quality evaluation.
+   - OCR fallback for scanned/sparse/poor text-layer pages.
+   - Mixed PDFs can use native text on some pages and OCR on others.
+2. OCR preprocessing:
+   - Local grayscale and gentle contrast enhancement.
+   - Original document Blob remains untouched.
+3. Broader automatic document recognition and categorisation:
+   - Learner/driving licence, Aadhaar, PAN, passport, marksheet, admit card,
+     caste/domicile/birth certificate, bank statement, invoice, receipt,
+     resume, research paper, college assignment, study notes, presentation,
+     project report, spreadsheet, contract and technical document.
+   - Weighted signals, suggested tags and confidence level.
+   - Existing custom categories are not silently overwritten; a user can
+     explicitly apply a suggested category from document details.
+4. Structured fields:
+   - Names, contact fields, dates, application/roll/licence numbers,
+     university, assignment subject, author, percentage/CGPA and invoice data
+     when clearly labelled in the extracted text.
+5. Ask AI:
+   - Assignment-aware name/author retrieval and source-backed answers.
+6. Additional formats:
+   - PPTX slide text and XLSX worksheet row extraction using JSZip/XML.
+   - CSV, HTML and RTF text extraction.
+   - Existing PDF, DOCX, TXT, Markdown and image support retained.
+7. UI:
+   - Expanded supported file picker formats.
+   - More accurate OCR/import guidance.
+   - Suggested-category action for existing documents.
+
+Known limitations:
+- OCR language: English only.
+- The English Tesseract traineddata is fetched on first OCR use and cached; a
+  fresh installation without cached language data needs internet for first
+  OCR setup. The OCR engine/WASM itself is bundled locally.
+- Handwriting, low-quality photos, skew, shadows and complex tables are not
+  guaranteed to be read correctly.
+- Office formats are extracted to searchable text; their original visual
+  layout is not rendered by the text extraction path.
+- This is still deterministic local classification/retrieval, not a
+  generative LLM or neural embedding model.
+
+Validation:
+- Source TypeScript/TSX syntax transpilation passed.
+- Strict TypeScript checking passed for types.ts, semantic.ts,
+  documentIntelligence.ts and answerEngine.ts.
+- Runtime smoke test passed for a Data Mining assignment: document classified
+  as College assignment, Education category, and question
+  “What's the name of the person in Data mining assignment” returned the
+  labelled Student name with page/source evidence.
+- Full Vite build and Android/Gradle build were not run in this environment:
+  npm dependency installation timed out and the mounted node_modules tree was
+  incomplete. Run npm install, npm run build and npx cap sync android on the
+  Windows development machine before generating the APK.

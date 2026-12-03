@@ -1,0 +1,40 @@
+# Dependencies and generated web output
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Android / Gradle generated files
+.gradle/
+android/.gradle/
+android/**/build/
+android/local.properties
+android/app/src/main/assets/public/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+*.p12
+*.key
+
+# Local databases, personal documents and backups
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+backups/
+user-data/
+documents/
+uploads/
+
+# Personal files and OS/IDE metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

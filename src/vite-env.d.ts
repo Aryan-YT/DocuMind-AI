@@ -1,0 +1,5 @@
+/// <reference types="vite/client" />
+declare module 'virtual:pwa-register' {
+  export function registerSW(options?: { immediate?: boolean; onNeedRefresh?: () => void; onOfflineReady?: () => void }): (reloadPage?: boolean) => Promise<void>
+}
+declare module '*.mjs?url' { const src: string; export default src }

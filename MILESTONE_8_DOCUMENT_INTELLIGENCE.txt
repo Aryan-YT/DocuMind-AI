@@ -1,0 +1,55 @@
+DOCUMIND AI — MILESTONE 8 SOURCE UPDATE
+========================================
+
+Preserved:
+- Existing Capacitor Android project and native NativeFileOpener plugin.
+- AndroidManifest FileProvider authority and file_paths.xml.
+- React/TypeScript/Vite app, IndexedDB, ZIP backup/restore.
+- Existing PDF.js viewer, Tesseract OCR and local retrieval architecture.
+
+Milestone 8 changes:
+1. Added src/documentIntelligence.ts:
+   - Conservative document-type recognition (including learner/driving licences).
+   - Extracts only clearly labelled high-signal fields; does not guess blank values.
+   - Formats flattened OCR/PDF text for a more readable display while preserving original stored text.
+   - Adds document-type synonyms to Home search (licence/license, learner/driving licence).
+2. Reworked src/answerEngine.ts:
+   - Understands document inventory/type lookup questions.
+   - Matches UK/US spelling variants for licence/license and learner licence.
+   - Returns one concise matching-document card per document with a source excerpt.
+   - Deduplicates repeated evidence and limits evidence passages per document.
+   - Returns explicit "not readable" responses for unlabelled/blank fields rather than dumping an unrelated passage.
+3. Improved src/ocr.ts:
+   - Keeps PDF text item line breaks using PDF.js line-end and Y-position information.
+   - New imports/reprocessing can preserve page layout more reliably than the previous single-line join.
+4. Updated src/App.tsx and src/style.css:
+   - Document detail view now shows a document-type summary, any confidently extracted fields, and a readable extracted-text view.
+   - Added a per-document "Reprocess text & search index" action to rebuild the stored text from the original file.
+   - Ask AI results now show source excerpt within the fact card; avoids repeating the same file again in a second source list for field/document results.
+5. Improved initial auto-categorization for driving/learner licences as Personal Documents.
+
+Important limitations:
+- This remains deterministic, local, evidence-grounded retrieval, NOT a generative LLM.
+- It does not infer values when OCR labels are blank or ambiguous.
+- Existing stored text is not silently overwritten on app update. Use "Reprocess text & search index" from a document's details to refresh a specific existing document.
+- Reprocessing scanned PDFs may take time and OCR language data may need to be cached on first use.
+- The Android native PDF opener was preserved, but this environment cannot run the full Android build without the user's Android SDK/Gradle setup.
+
+Validation performed:
+- ZIP integrity checked.
+- TypeScript strict-check passed for documentIntelligence.ts, semantic.ts, and answerEngine.ts with a minimal isolated compiler config.
+- Runtime smoke tests passed for:
+  * "What documents is my driving licence?"
+  * "What documents is my license?"
+  * labelled name extraction excluding Father's Name
+  * explicit not-readable result for an unlabelled licence number
+- Full Vite/React build and Android APK were NOT run in this environment because npm dependency installation timed out. Please run npm run build on the Windows machine before syncing/building the APK.
+
+
+Milestone 8.1 — Ask AI query scoping and Android navigation
+- Added composite questions that identify a document type (for example, resume) and retrieve a requested field (for example, phone number) from matching documents only.
+- Added conservative Indian mobile-number extraction for labelled contact fields and the top section of detected resumes; unlabelled fallback values are medium confidence.
+- Resume document lookup now filters to resume/CV files rather than returning the entire library.
+- Added Capacitor App back-button handling: Android edge-swipe and three-button Back close the PDF viewer, then document details, then return to Home; at Home the app exits normally.
+- Added Settings guidance for Android system Back behavior. Android gesture/button mode remains controlled by the phone's system settings.
+- Raw extracted text is now collapsed by default so document details focus on the summary; users can expand it when needed.

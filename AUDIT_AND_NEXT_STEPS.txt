@@ -1,0 +1,45 @@
+DOCUMIND AI — CURRENT SOURCE AUDIT
+==================================
+
+Audited source: DocuMind_AI_External_Reader_Options(1).zip
+
+WHAT IS PRESENT
+- React + TypeScript + Vite app.
+- IndexedDB document storage.
+- PDF/DOCX/TXT/Markdown and image import/extraction.
+- Tesseract OCR setup for scanned PDF pages and images.
+- PDF.js in-app reader.
+- Rule-based local Ask AI and evidence retrieval.
+- Category management, search, ZIP backup/restore.
+
+CONFIRMED EXTERNAL-OPEN LIMITATION
+The original openExternal() implementation only used navigator.share() when available. Otherwise it downloaded the Blob and asked the user to open it manually. There was no Android ACTION_VIEW intent or FileProvider integration. This is why the button could not directly invoke Drive/Acrobat from a normal browser/PWA.
+
+CHANGES IN THIS UPDATE
+- Added Capacitor core/android/CLI dependencies and capacitor.config.ts.
+- Added a Capacitor-aware native opener call in the React UI.
+- Added Android NativeFileOpenerPlugin.java source using ACTION_VIEW + chooser + FileProvider.
+- Added FileProvider paths XML and native integration instructions.
+- Kept browser Web Share/download fallback for desktop/browser use.
+
+KNOWN ARCHITECTURE ITEMS TO ADDRESS NEXT
+1. Document records are stored in IndexedDB only. Define a migration/backup strategy before changing the storage backend.
+2. Categories and theme are in localStorage, not the document database. Categories are included in ZIP backup; theme is not.
+3. The native opener currently copies a document through base64 into Android cache. Optimize large-file transfer before production.
+4. OCR language data may require an initial network download; offline OCR needs a real-device first-run/cache test.
+5. The current Ask AI is extractive/rule-based, not an LLM. Keep this distinction in product wording.
+
+VALIDATION STATUS
+- ZIP source was readable and inspected.
+- npm install was attempted twice but timed out in this environment.
+- TypeScript build could not be validated because node_modules/dependencies were unavailable. The reported missing-module errors are environmental and do not establish whether the edited app compiles.
+- No APK was built. Android Studio/SDK and dependency installation are required for that.
+
+NEXT TEST SEQUENCE ON THE USER'S WINDOWS MACHINE
+A. Extract this ZIP into a NEW folder; keep the previous folder as rollback.
+B. Run: npm install
+C. Run: npm run build
+D. If the build succeeds, run: npm run dev -- --host 0.0.0.0 --port 5174
+E. Test import, PDF.js page navigation/zoom, OCR, Ask AI, backup/restore, and browser share/download fallback.
+F. Then generate Android with npm run cap:add:android and complete android-native/INTEGRATION.md.
+G. Build/run on a physical Android device and verify ACTION_VIEW chooser with an installed PDF reader.

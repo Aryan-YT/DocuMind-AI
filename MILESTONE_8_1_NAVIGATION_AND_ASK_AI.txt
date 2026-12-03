@@ -1,0 +1,33 @@
+DOCUMIND AI — MILESTONE 8.1
+Ask AI scoping, document details and Android Back navigation
+
+WHAT CHANGED
+1. Composite Ask AI queries can scope a requested field to a document type. Example: “What documents have my resume and what is the phone number in it?” first identifies resume/CV documents, then extracts a phone number only from those matching documents.
+2. Resume/CV lookup no longer falls back to listing every document in the library.
+3. Indian mobile-number extraction supports labelled contact fields and a conservative first-section fallback for detected resumes. Labelled matches are high confidence; unlabelled header matches are medium confidence.
+4. Document summaries can surface phone numbers and email addresses when extraction is sufficiently clear.
+5. Raw extracted text is collapsed by default under “View extracted text”; the summary remains visible without flooding the document details screen.
+6. Android system Back is handled through @capacitor/app. Both Android edge-swipe Back gestures and the three-button Back control close the PDF viewer first, then document details, then return to Home. At Home, Back exits the app normally.
+7. Settings explains that gesture-versus-three-button mode is selected in Android system settings; an app cannot switch the phone's OS navigation mode itself.
+
+BUILD / UPDATE
+1. Back up the current DocuMind library from Settings > Back up your library.
+2. Extract this ZIP into a new folder; do not overwrite the working project.
+3. In the documind-ai folder run: npm install
+   This installs the new @capacitor/app 6.x dependency and refreshes package-lock.json. Use npm install, not npm ci, for this update.
+4. Run: npm run build
+5. Run: npx cap sync android
+6. Open android/ in Android Studio and build a debug APK.
+7. Install over the existing app; do not uninstall the previous APK first. Same application ID and same Windows debug signing key should preserve app data. Keep the ZIP backup regardless.
+
+VALIDATION PERFORMED HERE
+- TypeScript strict compilation passed for answerEngine.ts, documentIntelligence.ts, semantic.ts and types.ts.
+- Synthetic local test passed for a combined resume + phone-number question, including source file/page/line evidence.
+- Synthetic local test passed for resume-only document lookup and confirmed it returns the resume rather than the entire library.
+- App.tsx syntax transpilation passed.
+- Full Vite/Android build was not run in this environment because npm dependency installation timed out. Build verification must be completed on the Windows development machine.
+
+LIMITATIONS
+- This is still deterministic, on-device retrieval, not a generative LLM.
+- Phone extraction is conservative and may miss unusual number formats or ambiguous OCR. It should never be treated as proof of identity or as an authoritative source when the original document is unclear.
+- Android system navigation mode remains a phone-level setting; DocuMind handles the Back event for either supported mode.

@@ -1,0 +1,48 @@
+DOCUMIND AI — MILESTONE 11
+Universal Intelligence Core (offline-first foundation)
+
+WHAT CHANGED
+1. Added src/parserRegistry.ts: a parser-adapter registry. Current adapters cover PDF, images, DOCX, PPTX, XLSX, TXT, Markdown, CSV, HTML and RTF. Future formats can register a new adapter without changing classification or Ask AI.
+2. Refactored src/processing.ts to dispatch through the parser registry. Unsupported formats now produce a precise message and preserve the original file rather than silently extracting incorrect text.
+3. Added src/universalIntelligence.ts: format-neutral evidence spans, entity extraction, document-kind scoring, category scoring, ambiguity warnings and confidence output.
+4. Refactored document classification to prefer the universal analysis and only use the older signal catalogue as a low-confidence fallback when there is a clear winner.
+5. Removed the second broad category guesser from import categorization. Ambiguous documents remain Uncategorized instead of receiving a misleading category.
+6. Tightened Ask AI document matching. PAN matching now uses exact document evidence rather than substring matching (the old `pan` substring could match the word `company` in a resume).
+7. Added dedicated Aadhaar and PAN extraction paths. Aadhaar values are extracted only from Aadhaar-matched documents; PAN values must match the PAN structure.
+8. Marksheet percentage answers now require an explicitly labelled numeric percentage, or explicitly labelled obtained/max totals. Arbitrary OCR words such as “ELEVEN, CARD” are not accepted as scores.
+9. Document match confidence no longer promotes Medium classifier confidence to High.
+
+PRIVACY
+All new processing is local. No cloud API, login, server database or document upload was introduced. Original files remain stored locally as before.
+
+CURRENT FORMAT SUPPORT
+PDF, PNG, JPG/JPEG, WEBP, BMP, DOCX, PPTX, XLSX, TXT, MD, CSV, HTML/HTM and RTF. TIFF is not advertised because browser decoding support varies. Legacy binary Office formats (.doc/.xls/.ppt), encrypted files and proprietary formats need dedicated adapters.
+
+IMPORTANT LIMITATIONS
+- This is a stronger deterministic/offline intelligence foundation, not a generative LLM.
+- OCR accuracy still depends on scan quality, language data and page layout.
+- Classification is evidence-scored, not guaranteed for every unknown document. Ambiguous items intentionally remain Uncategorized.
+- Aadhaar extraction currently checks the 12-digit structure and rejects repeated digits; it does not claim official identity verification.
+- PAN extraction validates the structural pattern, not whether the PAN is genuine or active.
+- Marksheet percentage calculation only occurs when obtained and maximum marks are explicitly labelled and safely parsed. It does not infer totals from arbitrary table layouts yet.
+- The universal entity model is currently generated during analysis; persistent entity indexing and a local embedding model are future layers.
+
+BUILD / ANDROID
+From the documind-ai folder:
+  npm install
+  npm run build
+  npx cap sync android
+  npx cap open android
+
+Then build the debug APK in Android Studio. Keep an exported backup before installing any update over an existing app.
+
+REGRESSION TESTS PERFORMED ON THE SOURCE MODULES
+- PAN query returns a structurally valid PAN from a PAN document.
+- A resume containing “PAN Services Ltd” does not match a PAN-card query.
+- Aadhaar query can extract a 12-digit value from an Aadhaar page where the label and number are on adjacent lines.
+- Marksheet query calculates 75.00% from explicitly labelled 450/600 totals.
+- OCR-like text “ELEVEN, CARD” is not treated as a percentage.
+- TypeScript strict checks passed for universalIntelligence, documentIntelligence, semantic, answerEngine, types and parserRegistry.
+
+FULL APP / ANDROID BUILD STATUS
+Not verified in this environment: npm ci timed out before dependencies were installed, so a full Vite build and Android Gradle build could not be run here. Run the commands above on the Windows development machine before installing.

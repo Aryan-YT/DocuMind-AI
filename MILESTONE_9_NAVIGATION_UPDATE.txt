@@ -1,0 +1,25 @@
+DocuMind AI — Navigation Update
+
+Changes in this update:
+1. Android system Back now closes the deepest open surface first:
+   - PDF/document viewer closes first.
+   - Document details panel closes next.
+   - Ask AI or Settings returns to Home.
+2. At the Home root, press Android Back twice within 2 seconds to exit DocuMind.
+   - First press displays: "Press Back again to exit DocuMind".
+   - Second press within 2 seconds exits the app.
+   - This uses Capacitor's native App backButton event, which receives Android gesture and three-button Back actions.
+3. The DocuMind logo in both desktop sidebar and mobile header now returns to the Home library, clears overlays, resets category to All documents, and clears the home search field.
+4. Existing Android PDF opener and native backup exporter are preserved.
+
+Build on Windows:
+  npm install
+  npm run build
+  npx cap sync android
+
+Then open the android folder in Android Studio and build a debug APK.
+
+Testing note:
+- The updated App.tsx was syntax-transpiled successfully using TypeScript.
+- A full Vite/Gradle build and real-device test still need to be run on the development machine.
+- Keep the current APK installed until the new APK has been tested. Do not clear app data or uninstall the old app during update.
